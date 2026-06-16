@@ -1,0 +1,9 @@
+.codex-sandbox/
+artifacts/
+backups/
+node_modules/
+*.log
+*.tmp
+*.jsonl
+*.sqlite
+*.sqlite-*
