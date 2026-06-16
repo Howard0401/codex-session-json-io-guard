@@ -23,8 +23,6 @@ while JSONL keeps bounded metadata such as `{ artifact_id, path, mime, size }`.
   startup and session-list stutter on Windows.
 - `scripts/install-windows-run-hook.ps1`: optional HKCU Run hook installer.
 - `scripts/uninstall-windows-run-hook.ps1`: hook uninstaller.
-- `scripts/archive-large-sessions.ps1`: optional archival tool for old oversized
-  sessions that are text-heavy rather than image-heavy.
 - `scripts/rotate-codex-sqlite-logs.ps1`: optional log DB rotation tool. Run it
   only after closing Codex Desktop.
 
@@ -44,6 +42,12 @@ If Codex Desktop stutters on startup, check for:
 - multi-GB `logs_*.sqlite` databases,
 - large `session_repair_backups/` directories still under `.codex`,
 - hundreds or thousands of 50 MB+ JSONL sessions.
+
+Do not move active `sessions/*.jsonl` files out of `.codex` if you rely on the
+Codex Desktop GUI/sidebar as the source of preserved conversation history. That
+may reduce startup work, but it also hides those conversations from the active
+GUI. This repository treats that as a last-resort manual recovery action, not a
+recommended mitigation.
 
 ## Local Mitigation
 

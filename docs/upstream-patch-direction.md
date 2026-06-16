@@ -75,6 +75,10 @@ function parseSessionLineBounded(line: string): LoadedSessionEvent {
 The reader should stream JSONL records and paginate old history. It should not
 load the entire transcript or all image payloads into one string.
 
+The session list should remain backed by a compact index so that old
+conversations stay visible in the GUI without requiring the app to read or parse
+entire large JSONL transcripts during startup.
+
 ## 3. Renderer compatibility: do not decode artifact refs as base64
 
 ```ts

@@ -49,29 +49,17 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-windows-run-hook.ps1 
 Only do these after closing Codex Desktop:
 
 - rotate or archive very large `logs_*.sqlite` files,
-- archive old session JSONL files outside `.codex`,
 - exclude known-safe archive folders from Windows Search indexing,
 - add antivirus exclusions for archive-only folders, not for active executable paths.
 
 Do not delete session JSONL, SQLite, or artifact folders unless you have a backup
 and are comfortable losing local history.
 
-Dry-run archive candidates for old text-heavy sessions:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\archive-large-sessions.ps1 `
-  -MinSizeMb 100 `
-  -OlderThanDays 14
-```
-
-Apply the archive:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\archive-large-sessions.ps1 `
-  -MinSizeMb 100 `
-  -OlderThanDays 14 `
-  -Apply
-```
+Do not move active `sessions/*.jsonl` files out of `.codex` if you rely on the
+Codex Desktop GUI/sidebar to preserve old conversations. Moving them can make
+those conversations disappear from the active GUI. The correct upstream fix is
+lazy session indexing and paginated transcript loading while preserving sidebar
+visibility.
 
 Rotate oversized SQLite logs after closing Codex:
 

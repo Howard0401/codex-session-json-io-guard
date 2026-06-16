@@ -98,6 +98,12 @@ points to a broader reader/indexing problem: startup and session list rendering
 should not synchronously scan or materialize large historical transcripts or log
 stores.
 
+Moving those active session JSONL files out of `.codex/sessions` is not an
+acceptable user-facing workaround for people who rely on the Codex Desktop GUI
+as their preserved conversation archive, because it hides conversations from the
+sidebar. The fix needs to preserve GUI discoverability while making loading lazy
+and bounded.
+
 ## Proposed Fix
 
 This should be fixed at the session JSON I/O boundary, not only in the renderer UI.
