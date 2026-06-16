@@ -27,7 +27,7 @@ Move repair backups out of `.codex`:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\diagnose-codex-store.ps1 `
-  -ArchiveRepairBackupsTo D:\CodexSessionRepairBackups
+  -ArchiveRepairBackupsTo D:\CodexDesktopLocalBackups\session-repair-checkpoints
 ```
 
 Slim old image-heavy sessions:
@@ -41,7 +41,7 @@ Use a low-frequency background hook instead of scanning every minute:
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\install-windows-run-hook.ps1 `
   -IntervalSec 600 `
-  -BackupRoot D:\CodexSessionRepairBackups
+  -BackupRoot D:\CodexDesktopLocalBackups\session-repair-checkpoints
 ```
 
 ## More aggressive mitigations

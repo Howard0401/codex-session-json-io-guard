@@ -1,6 +1,6 @@
 param(
   [string]$CodexHome = $(if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $env:USERPROFILE ".codex" }),
-  [string]$BackupRoot = "D:\CodexSessionRepairBackups",
+  [string]$BackupRoot = "D:\CodexDesktopLocalBackups\session-repair-checkpoints",
   [int]$IntervalSec = 600,
   [int]$MinAgeSec = 900,
   [int]$MinFileMb = 20
